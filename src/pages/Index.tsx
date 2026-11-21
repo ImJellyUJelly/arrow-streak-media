@@ -12,17 +12,19 @@ import veldAmersfoort from '@/assets/albumCoverAmersfoort.jpg';
 import veldSintOedenrode from '@/assets/albumCoverSintOedenrode.jpg';
 import veldEschSurAlzette from '@/assets/albumCoverEschSurAlzette.jpg';
 import wcFieldYankton from '@/assets/albumCoverWcFieldYankton2026.jpg';
+import gtOpen from '@/assets/albumCoverGtOpen2026.jpg';
 
 const albums = [
-  { title: 'WC Field Yankton', image: wcFieldYankton, photos: 435, flickrUrl: 'https://flic.kr/ps/42DaCt' },
-  { title: '5 Nations: Esch-sur-Alzette', image: veldEschSurAlzette, photos: 372, flickrUrl: 'https://flic.kr/s/aHBqjD3Bdx' },
-  { title: '5 Nations: Sint-Oedenrode', image: veldSintOedenrode, photos: 250, flickrUrl: 'https://flic.kr/s/aHBqjCZ1p8' },
-  { title: 'Field Amersfoort', image: veldAmersfoort, photos: 69, flickrUrl: 'https://flic.kr/s/aHBqjCXUr8' },
-  { title: '5 Nations: Trier', image: veldTrier, photos: 357, flickrUrl: 'https://flic.kr/s/aHBqjCUVmq' },
-  { title: '5 Nations: Vertus', image: veldVertus, photos: 369, flickrUrl: 'https://flic.kr/s/aHBqjCTrHm' },
-  { title: '5 Nations: Wuustwezel',  image: veldWuustwezel, photos: 300, flickrUrl: 'https://flic.kr/s/aHBqjCQGpc' },
-  { title: 'Field War Museum Overloon', photos: 298, image: veldOorlogsmuseum, flickrUrl: 'https://flickr.com/photos/198763833@N05/albums/72177720332895350' },
-  { title: 'Field Bergen op Zoom', photos: 226, image: veldBergenOpZoom, flickrUrl: 'https://flic.kr/s/aHBqjCNaR6' },
+  { title: 'GT Open 2026', image: gtOpen, photos: 467, url: 'https://insideoutarcherymedia.pixieset.com/gtopenfriday2026/' },
+  { title: 'WC Field Yankton', image: wcFieldYankton, photos: 435, url: 'https://flic.kr/ps/42DaCt' },
+  { title: '5 Nations: Esch-sur-Alzette', image: veldEschSurAlzette, photos: 372, url: 'https://flic.kr/s/aHBqjD3Bdx' },
+  { title: '5 Nations: Sint-Oedenrode', image: veldSintOedenrode, photos: 250, url: 'https://flic.kr/s/aHBqjCZ1p8' },
+  { title: 'Field Amersfoort', image: veldAmersfoort, photos: 69, url: 'https://flic.kr/s/aHBqjCXUr8' },
+  { title: '5 Nations: Trier', image: veldTrier, photos: 357, url: 'https://flic.kr/s/aHBqjCUVmq' },
+  { title: '5 Nations: Vertus', image: veldVertus, photos: 369, url: 'https://flic.kr/s/aHBqjCTrHm' },
+  { title: '5 Nations: Wuustwezel',  image: veldWuustwezel, photos: 300, url: 'https://flic.kr/s/aHBqjCQGpc' },
+  { title: 'Field War Museum Overloon', photos: 298, image: veldOorlogsmuseum, url: 'https://flickr.com/photos/198763833@N05/albums/72177720332895350' },
+  { title: 'Field Bergen op Zoom', photos: 226, image: veldBergenOpZoom, url: 'https://flic.kr/s/aHBqjCNaR6' },
 ];
 
 const Index = () => {
@@ -84,7 +86,7 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {albums.slice(0, 3).map((a, i) => (
-              <a key={i} href={a.flickrUrl} target="_blank" rel="noopener noreferrer" className="group relative block">
+              <a key={i} href={a.url} target="_blank" rel="noopener noreferrer" className="group relative block">
                 <DiagonalCard accentColor="accent">
                   <div className="relative overflow-hidden">
                     <ImageWithFallback src={a.image} alt={a.title} className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" width={800} height={600} />

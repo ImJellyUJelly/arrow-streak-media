@@ -10,17 +10,19 @@ import amersfoort from '@/assets/albumCoverAmersfoort.jpg';
 import sintOedenrode from '@/assets/albumCoverSintOedenrode.jpg';
 import eschSurAlzette from '@/assets/albumCoverEschSurAlzette.jpg';
 import wcFieldYankton from '@/assets/albumCoverWcFieldYankton2026.jpg';
+import gtOpen from '@/assets/albumCoverGtOpen2026.jpg';
 
 const albums = [
-  { title: 'WC Field Yankton', date: '21-27 September 2026', image: wcFieldYankton, photos: 435, flickrUrl: 'https://flic.kr/ps/42DaCt' },
-  { title: '5 Nations: Esch-sur-Alzette', date: '29-30 August 2026', image: eschSurAlzette, photos: 372, flickrUrl: 'https://flic.kr/s/aHBqjD3Bdx' },
-  { title: '5 Nations: Sint-Oedenrode', date: '11-12 July 2026', image: sintOedenrode, photos: 250, flickrUrl: 'https://flic.kr/s/aHBqjCZ1p8' },
-  { title: 'Field Amersfoort', date: '20-21 June 2026', image: amersfoort, photos: 69, flickrUrl: 'https://flic.kr/s/aHBqjCXUr8' },
-  { title: '5 Nations: Trier', date: '23-24 May 2026', image: trier, photos: 357, flickrUrl: 'https://flic.kr/s/aHBqjCUVmq' },
-  { title: '5 Nations: Vertus', date: '9-10 May 2026', image: vertus, photos: 369, flickrUrl: 'https://flic.kr/s/aHBqjCTrHm' },
-  { title: '5 Nations: Wuustwezel', date: '11-12 April 2026', image: wuustwezel, photos: 300, flickrUrl: 'https://flic.kr/s/aHBqjCQGpc' },
-  { title: 'Field War Museum Overloon', date: '4-5 April 2026', photos: 298, image: warMuseumOverloon, flickrUrl: 'https://flickr.com/photos/198763833@N05/albums/72177720332895350' },
-  { title: 'Field Bergen op Zoom', date: '14-15 March 2026', photos: 226, image: albumCoverBergenOpZoom, flickrUrl: 'https://flic.kr/s/aHBqjCNaR6' },
+  { title: 'GT Open 2026', date: '20-22 November 2026', image: gtOpen, photos: 467, url: 'https://insideoutarcherymedia.pixieset.com/gtopenfriday2026/' },
+  { title: 'WC Field Yankton', date: '21-27 September 2026', image: wcFieldYankton, photos: 435, url: 'https://flic.kr/ps/42DaCt' },
+  { title: '5 Nations: Esch-sur-Alzette', date: '29-30 August 2026', image: eschSurAlzette, photos: 372, url: 'https://flic.kr/s/aHBqjD3Bdx' },
+  { title: '5 Nations: Sint-Oedenrode', date: '11-12 July 2026', image: sintOedenrode, photos: 250, url: 'https://flic.kr/s/aHBqjCZ1p8' },
+  { title: 'Field Amersfoort', date: '20-21 June 2026', image: amersfoort, photos: 69, url: 'https://flic.kr/s/aHBqjCXUr8' },
+  { title: '5 Nations: Trier', date: '23-24 May 2026', image: trier, photos: 357, url: 'https://flic.kr/s/aHBqjCUVmq' },
+  { title: '5 Nations: Vertus', date: '9-10 May 2026', image: vertus, photos: 369, url: 'https://flic.kr/s/aHBqjCTrHm' },
+  { title: '5 Nations: Wuustwezel', date: '11-12 April 2026', image: wuustwezel, photos: 300, url: 'https://flic.kr/s/aHBqjCQGpc' },
+  { title: 'Field War Museum Overloon', date: '4-5 April 2026', photos: 298, image: warMuseumOverloon, url: 'https://flickr.com/photos/198763833@N05/albums/72177720332895350' },
+  { title: 'Field Bergen op Zoom', date: '14-15 March 2026', photos: 226, image: albumCoverBergenOpZoom, url: 'https://flic.kr/s/aHBqjCNaR6' },
 ];
  
 const Albums = () => {
@@ -35,16 +37,16 @@ const Albums = () => {
             <span className="font-heading font-bold text-xs uppercase tracking-widest text-secondary-foreground/60">Gallery</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider text-secondary-foreground">Albums</h1>
-          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Browse tournament photo albums. All photos hosted on Flickr for easy viewing and downloading.</p>
+          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Browse tournament photo albums. Photos hosted on Pixieset and Flickr for easy viewing and downloading.</p>
         </div>
       </section>
 
-      {/* Flickr Banner */}
+      {/* Album Hosting Banner */}
       <section className="bg-primary py-4">
         <div className="container mx-auto px-4 flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
             <svg className="w-6 h-6 text-primary-foreground" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="12" r="5" /><circle cx="17" cy="12" r="5" /></svg>
-            <span className="font-heading font-bold text-sm uppercase tracking-wider text-primary-foreground">All albums hosted on Flickr</span>
+            <span className="font-heading font-bold text-sm uppercase tracking-wider text-primary-foreground">Albums hosted on Pixieset and Flickr</span>
           </div>
           <a href="https://flickr.com/photos/198763833@N05/albums/" target="_blank" rel="noopener noreferrer" className="btn-primary text-xs py-2 px-4 inline-flex items-center gap-2">
             Visit Flickr Profile <ExternalLink className="w-3.5 h-3.5" />
@@ -57,7 +59,7 @@ const Albums = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {albums.map((album, i) => (
-              <a key={i} href={album.flickrUrl} target="_blank" rel="noopener noreferrer" className="group block">
+              <a key={i} href={album.url} target="_blank" rel="noopener noreferrer" className="group block">
                 <DiagonalCard accentColor={i % 2 === 0 ? 'accent' : 'highlight'}>
                   <div className="relative overflow-hidden">
                     <ImageWithFallback src={album.image} alt={album.title} className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" width={800} height={600} />
@@ -101,9 +103,9 @@ const Albums = () => {
       {/* Bottom CTA */}
       <section className="py-12 bg-secondary">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-secondary-foreground/70 mb-4">Want to see more? Browse my complete collection on Flickr.</p>
+          <p className="text-secondary-foreground/70 mb-4">Want to see more? Browse more albums on Flickr.</p>
           <a href="https://flickr.com/photos/198763833@N05/albums/" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
-            Browse All Albums <ArrowRight className="w-4 h-4" />
+            Browse Flickr Albums <ArrowRight className="w-4 h-4" />
           </a>
         </div>
       </section>
