@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Send, CheckCircle, Mail, Phone, MapPin, Instagram, Facebook } from 'lucide-react';
 import { z } from 'zod';
 
@@ -18,9 +18,15 @@ const Contact = () => {
   const [form, setForm] = useState<ContactForm>({ name: '', email: '', phone: '', organization: '', eventDate: '', eventType: '', message: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const submissionInFlight = useRef(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    if (new FormData(e.currentTarget).get('_honey')) return;
+    setSendError(false);
     const result = contactSchema.safeParse(form);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -29,7 +35,35 @@ const Contact = () => {
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    submissionInFlight.current = true;
+    setSending(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/info@insideoutarcherymedia.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...result.data,
+          _subject: 'New website enquiry — Inside Out Archery Media',
+          _replyto: result.data.email,
+          _template: 'table',
+        }),
+        signal: controller.signal,
+      });
+      const receipt: unknown = await response.json();
+      if (!response.ok || !receipt || typeof receipt !== 'object' ||
+          !('success' in receipt) || (receipt.success !== true && receipt.success !== 'true')) {
+        throw new Error('Submission was not accepted');
+      }
+      setSubmitted(true);
+    } catch {
+      setSendError(true);
+    } finally {
+      window.clearTimeout(timeout);
+      submissionInFlight.current = false;
+      setSending(false);
+    }
   };
 
   const handleChange = (field: keyof ContactForm, value: string) => {
@@ -50,7 +84,7 @@ const Contact = () => {
           <div className="container mx-auto px-4 text-center">
             <CheckCircle className="w-16 h-16 text-accent mx-auto mb-6" />
             <h2 className="section-heading mb-4">Thank You!</h2>
-            <p className="text-muted-foreground text-lg max-w-md mx-auto">Your message has been sent. We'll get back to you within 24 hours.</p>
+            <p className="text-muted-foreground text-lg max-w-md mx-auto">Your message has been submitted. We'll get back to you within 24 hours.</p>
           </div>
         </section>
       </div>
@@ -77,52 +111,64 @@ const Contact = () => {
           <div className="flex flex-col lg:flex-row gap-12">
             {/* Form */}
             <div className="lg:w-2/3">
-              <form onSubmit={handleSubmit} className="border-4 border-secondary p-6 md:p-8 relative">
+              <form aria-busy={sending} onSubmit={handleSubmit} className="border-4 border-secondary p-6 md:p-8 relative">
                 <div className="card-diagonal-accent -top-2 -right-2 bg-accent" />
                 <h2 className="font-heading font-black text-2xl uppercase tracking-wider text-secondary mb-6">Send Us a Message</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Name *</label>
-                    <input type="text" value={form.name} onChange={(e) => handleChange('name', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
-                    {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
+                <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                <fieldset disabled={sending} className="min-w-0">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <label htmlFor="contact-name" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Name *</label>
+                      <input id="contact-name" name="name" type="text" value={form.name} onChange={(e) => handleChange('name', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
+                      {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
+                    </div>
+                    <div>
+                      <label htmlFor="contact-email" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Email *</label>
+                      <input id="contact-email" name="email" type="email" value={form.email} onChange={(e) => handleChange('email', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
+                      {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
+                    </div>
+                    <div>
+                      <label htmlFor="contact-phone" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Phone</label>
+                      <input id="contact-phone" name="phone" type="tel" value={form.phone} onChange={(e) => handleChange('phone', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-organization" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Organization</label>
+                      <input id="contact-organization" name="organization" type="text" value={form.organization} onChange={(e) => handleChange('organization', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-eventDate" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Event Date</label>
+                      <input id="contact-eventDate" name="eventDate" type="date" value={form.eventDate} onChange={(e) => handleChange('eventDate', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-eventType" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Event Type</label>
+                      <select id="contact-eventType" name="eventType" value={form.eventType} onChange={(e) => handleChange('eventType', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors">
+                        <option value="">Select type...</option>
+                        <option value="field">Field Archery</option>
+                        <option value="3d">3D Archery</option>
+                        <option value="indoor">Indoor</option>
+                        <option value="target">Target</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
                   </div>
-                  <div>
-                    <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Email *</label>
-                    <input type="email" value={form.email} onChange={(e) => handleChange('email', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
-                    {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
+                  <div className="mb-6">
+                    <label htmlFor="contact-message" className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Message *</label>
+                    <textarea id="contact-message" name="message" rows={5} value={form.message} onChange={(e) => handleChange('message', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors resize-none" />
+                    {errors.message && <p className="text-destructive text-xs mt-1">{errors.message}</p>}
                   </div>
-                  <div>
-                    <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Phone</label>
-                    <input type="tel" value={form.phone} onChange={(e) => handleChange('phone', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Organization</label>
-                    <input type="text" value={form.organization} onChange={(e) => handleChange('organization', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Event Date</label>
-                    <input type="date" value={form.eventDate} onChange={(e) => handleChange('eventDate', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Event Type</label>
-                    <select value={form.eventType} onChange={(e) => handleChange('eventType', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors">
-                      <option value="">Select type...</option>
-                      <option value="field">Field Archery</option>
-                      <option value="3d">3D Archery</option>
-                      <option value="indoor">Indoor</option>
-                      <option value="target">Target</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="mb-6">
-                  <label className="block text-sm font-heading font-bold uppercase tracking-wider text-secondary mb-1">Message *</label>
-                  <textarea rows={5} value={form.message} onChange={(e) => handleChange('message', e.target.value)} className="w-full border-2 border-secondary bg-background px-4 py-3 text-sm font-body focus:outline-none focus:border-primary transition-colors resize-none" />
-                  {errors.message && <p className="text-destructive text-xs mt-1">{errors.message}</p>}
-                </div>
-                <button type="submit" className="btn-primary inline-flex items-center gap-2">
-                  <Send className="w-4 h-4" /> Send Message
-                </button>
+                  {sendError && (
+                    <p role="alert" className="text-destructive text-sm mb-4">
+                      We couldn't confirm your submission. Your details are still here. Please try again or email{' '}
+                      <a href="mailto:info@insideoutarcherymedia.com" className="underline">info@insideoutarcherymedia.com</a> directly.
+                    </p>
+                  )}
+                  <button type="submit" disabled={sending} className="btn-primary inline-flex items-center gap-2 disabled:opacity-60 disabled:cursor-wait">
+                    <Send className="w-4 h-4" /> {sending ? 'Sending…' : 'Send Message'}
+                  </button>
+                </fieldset>
+                <p className="text-muted-foreground text-sm mt-4">
+                  Your details are processed by FormSubmit to email your enquiry to us.
+                </p>
               </form>
             </div>
 
