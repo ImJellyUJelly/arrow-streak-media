@@ -12,6 +12,10 @@ All contact fields are forwarded, and Reply-To uses the visitor's email address.
 3. Open the FormSubmit activation email in `info@insideoutarcherymedia.com`
    (check spam too) and confirm the address. First use triggers this email;
    do not assume normal delivery works before activation.
+   While activation is pending, the AJAX service returns HTTP 200 with
+   `success: "false"` and a message starting with `This form needs Activation.`
+   The page shows an activation notice and the direct email address, preserves
+   the enquiry, and does not display a delivery confirmation.
 4. Submit a second test with every field filled in. Verify it arrives in the
    inbox, includes all fields, and replying addresses the visitor.
 5. Test offline submission: the page must keep the entered details and offer

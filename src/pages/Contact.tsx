@@ -19,14 +19,14 @@ const Contact = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
-  const [sendError, setSendError] = useState(false);
+  const [sendError, setSendError] = useState<'activation' | 'delivery' | null>(null);
   const submissionInFlight = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submissionInFlight.current) return;
     if (new FormData(e.currentTarget).get('_honey')) return;
-    setSendError(false);
+    setSendError(null);
     const result = contactSchema.safeParse(form);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -54,11 +54,16 @@ const Contact = () => {
       const receipt: unknown = await response.json();
       if (!response.ok || !receipt || typeof receipt !== 'object' ||
           !('success' in receipt) || (receipt.success !== true && receipt.success !== 'true')) {
+        if (receipt && typeof receipt === 'object' && 'message' in receipt &&
+            typeof receipt.message === 'string' && /this form needs activation/i.test(receipt.message)) {
+          setSendError('activation');
+          return;
+        }
         throw new Error('Submission was not accepted');
       }
       setSubmitted(true);
     } catch {
-      setSendError(true);
+      setSendError('delivery');
     } finally {
       window.clearTimeout(timeout);
       submissionInFlight.current = false;
@@ -158,7 +163,9 @@ const Contact = () => {
                   </div>
                   {sendError && (
                     <p role="alert" className="text-destructive text-sm mb-4">
-                      We couldn't confirm your submission. Your details are still here. Please try again or email{' '}
+                      {sendError === 'activation'
+                        ? 'This contact form is awaiting activation. Your message has not been sent. Please email '
+                        : "We couldn't confirm your submission. Your details are still here. Please try again or email "}
                       <a href="mailto:info@insideoutarcherymedia.com" className="underline">info@insideoutarcherymedia.com</a> directly.
                     </p>
                   )}

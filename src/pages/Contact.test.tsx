@@ -89,6 +89,27 @@ describe('contact form delivery', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it('explains pending activation without claiming the message was sent', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        success: 'false',
+        message: "This form needs Activation. We've sent you an email containing an 'Activate Form' link. Just click it and your form will be actived!",
+      }),
+    }).mockResolvedValueOnce({ ok: true, json: async () => ({ success: 'true' }) });
+    render(<Contact />);
+    fillForm();
+    fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('This contact form is awaiting activation. Your message has not been sent.');
+    expect(alert.querySelector('a')).toHaveAttribute('href', 'mailto:info@insideoutarcherymedia.com');
+    expect(screen.queryByText('Thank You!')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Message *')).toHaveValue('Please cover our event.');
+    fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
+    expect(await screen.findByText('Thank You!')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('times out a stalled request without losing the message', async () => {
     vi.useFakeTimers();
     fetchMock.mockImplementation((_url, { signal }) => new Promise((_resolve, reject) => {
