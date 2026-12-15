@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Send, CheckCircle, Mail, Phone, MapPin, Instagram, Facebook } from 'lucide-react';
+import { Send, CheckCircle, Mail, MapPin, Instagram, Facebook } from 'lucide-react';
 import { z } from 'zod';
 
 const contactSchema = z.object({
@@ -188,9 +188,6 @@ const Contact = () => {
                 <div className="flex flex-col gap-3">
                   <a href="mailto:info@insideoutarcherymedia.com" className="flex items-center gap-3 text-secondary-foreground/70 hover:text-accent transition-colors text-sm">
                     <Mail className="w-4 h-4 shrink-0" /> info@insideoutarcherymedia.com
-                  </a>
-                  <a href="tel:+441234567890" className="flex items-center gap-3 text-secondary-foreground/70 hover:text-accent transition-colors text-sm">
-                    <Phone className="w-4 h-4 shrink-0" /> +31 6 39 37 95 12
                   </a>
                   <span className="flex items-center gap-3 text-secondary-foreground/70 text-sm">
                     <MapPin className="w-4 h-4 shrink-0" /> Eindhoven, Netherlands
