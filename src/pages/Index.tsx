@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Trophy, ArrowRight, Calendar, ExternalLink, Image } from 'lucide-react';
+import { ArrowRight, Calendar, ExternalLink, Image } from 'lucide-react';
 import DiagonalCard from '@/components/DiagonalCard';
 import ImageWithFallback from '@/components/ImageWithFallback';
 import heroImg from '@/assets/heroImg.jpg';
@@ -56,18 +56,6 @@ const Index = () => {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section className="py-20 bg-background relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 bg-accent" style={{ clipPath: 'polygon(0 0, 100% 0, 95% 100%, 5% 100%)' }} />
-        <div className="container mx-auto px-4 text-center max-w-3xl">
-          <Trophy className="w-12 h-12 text-primary mx-auto mb-6" />
-          <h2 className="section-heading mb-6">My Mission</h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            I photograph the people, equipment and moments that make archery distinctive, from indoor arenas to outdoor ranges and field courses.
-          </p>
         </div>
       </section>
 

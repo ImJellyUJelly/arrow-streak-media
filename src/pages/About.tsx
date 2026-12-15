@@ -1,4 +1,4 @@
-import { Target, Heart, Users, TrendingUp, Facebook, Instagram } from 'lucide-react';
+import { Heart, Users, TrendingUp, Facebook, Instagram } from 'lucide-react';
 import DiagonalCard from '@/components/DiagonalCard';
 import ImageWithFallback from '@/components/ImageWithFallback';
 import aboutImg from '@/assets/about-photographer.jpg';
@@ -50,17 +50,6 @@ const About = () => {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4 text-center max-w-3xl">
-          <Target className="w-12 h-12 text-accent mx-auto mb-6" />
-          <h2 className="text-3xl md:text-5xl font-heading font-black uppercase tracking-wider text-secondary-foreground mb-6">My Mission</h2>
-          <p className="text-secondary-foreground/70 text-lg leading-relaxed">
-            I want more people to see the skill and dedication behind archery, from local tournaments to international championships.
-          </p>
         </div>
       </section>
 
