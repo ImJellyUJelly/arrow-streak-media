@@ -13,7 +13,24 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [
+    react(),
+    mode === "development" && componentTagger(),
+    {
+      name: "github-pages-routes",
+      apply: "build" as const,
+      // GitHub Pages needs a physical entry point for each BrowserRouter path.
+      async writeBundle({ dir }: { dir?: string }) {
+        if (!dir) return;
+        const { copyFile, mkdir } = await import("node:fs/promises");
+        for (const route of ["calendar", "services", "albums", "about", "contact"]) {
+          const folder = path.join(dir, route);
+          await mkdir(folder, { recursive: true });
+          await copyFile(path.join(dir, "index.html"), path.join(folder, "index.html"));
+        }
+      },
+    },
+  ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
