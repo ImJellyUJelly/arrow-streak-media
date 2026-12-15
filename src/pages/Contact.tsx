@@ -220,7 +220,7 @@ const Contact = () => {
               <div className="bg-accent p-6 relative">
                 <div className="card-diagonal-accent -top-2 -right-2 bg-secondary" />
                 <h3 className="font-heading font-black text-lg uppercase tracking-wider text-accent-foreground mb-2">Quick Response</h3>
-                <p className="text-accent-foreground/80 text-sm">I typically respond within 24 hours. For urgent inquiries, please call me directly.</p>
+                <p className="text-accent-foreground/80 text-sm">I typically respond within 24 hours.</p>
               </div>
             </div>
           </div>
