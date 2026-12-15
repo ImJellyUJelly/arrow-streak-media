@@ -45,7 +45,7 @@ const Index = () => {
               <span className="text-accent">Archery Media</span>
             </h1>
             <p className="text-secondary-foreground/70 text-lg md:text-xl max-w-lg mb-8 font-body">
-              Professional photography, event promotion, and livestream coverage: promoting archery to the world.
+              Professional archery photography for events, brands and sponsors across Europe.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link to="/services" className="btn-primary inline-flex items-center gap-2">
@@ -66,8 +66,7 @@ const Index = () => {
           <Trophy className="w-12 h-12 text-primary mx-auto mb-6" />
           <h2 className="section-heading mb-6">My Mission</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            I believe field archery deserves world-class media coverage. From the quiet forests to the buzzing plains,
-            I capture the focus, passion, and community that make this sport extraordinary.
+            I photograph the people, equipment and moments that make archery distinctive, from indoor arenas to outdoor ranges and field courses.
           </p>
         </div>
       </section>
@@ -107,16 +106,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* CTA for Organizers */}
+      {/* Photography enquiry */}
       <section className="py-20 bg-gradient-to-br from-primary to-secondary relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-accent/5" style={{ clipPath: 'polygon(40% 0, 100% 0, 100% 100%, 0 100%)' }} />
         <div className="container mx-auto px-4 text-center relative z-10">
           <Calendar className="w-12 h-12 text-accent mx-auto mb-6" />
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-black uppercase tracking-wider text-primary-foreground mb-6">
-            Tournament Organizer?
+            Planning an Event or Campaign?
           </h2>
           <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto mb-8">
-            Let me capture your event with professional photography or create compelling event promotion. I'll help you promote field archery to a wider audience.
+            Let’s talk about photography for your next tournament, brand campaign or sponsorship.
           </p>
           <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
             Get in Touch <ArrowRight className="w-4 h-4" />

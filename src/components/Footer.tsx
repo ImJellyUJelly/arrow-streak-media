@@ -23,7 +23,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-secondary-foreground/60 text-sm leading-relaxed">
-              Professional tournament photography, event promotion, and livestream coverage for the field archery community.
+              Professional archery photography for events, brands and sponsors across Europe.
             </p>
           </div>
 

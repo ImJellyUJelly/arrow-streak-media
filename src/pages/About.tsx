@@ -46,8 +46,7 @@ const About = () => {
                 As archer I understood that field archery, with its stunning courses, technical challenges and incredible community, deserved to be showcased to a wider audience.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Today, I provide tournament photography, event promotion, and livestream production services to archery clubs and organizations across the Netherlands and beyond.
-                Not just for field tournaments, but also for 3D, indoor, and outdoor events.
+                Today, I photograph archery events and create images for brands and sponsors across Europe. My work spans field, 3D, indoor and outdoor target archery.
               </p>
             </div>
           </div>
@@ -60,7 +59,7 @@ const About = () => {
           <Target className="w-12 h-12 text-accent mx-auto mb-6" />
           <h2 className="text-3xl md:text-5xl font-heading font-black uppercase tracking-wider text-secondary-foreground mb-6">My Mission</h2>
           <p className="text-secondary-foreground/70 text-lg leading-relaxed">
-            To promote and celebrate field archery through world-class media coverage, making the sport more accessible, visible, and inspiring for archers and fans worldwide.
+            I want more people to see the skill and dedication behind archery, from local tournaments to international championships.
           </p>
         </div>
       </section>
@@ -95,10 +94,10 @@ const About = () => {
             <div className="lg:w-7/12">
               <h2 className="section-heading mb-6">My Vision</h2>
               <p className="text-muted-foreground text-lg mb-4 leading-relaxed">
-                I envision a future where field archery receives the same level of professional media coverage as any mainstream sport.
+                I envision a future where archery receives the same level of professional media coverage as any mainstream sport.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Through compelling photography, dynamic branding, and engaging livestreams, I'm building a bridge between the archery community and a global audience.
+                Through photography, I help events share their stories and give brands and sponsors a way to show their involvement in the sport.
               </p>
             </div>
             <div className="lg:w-5/12 relative">

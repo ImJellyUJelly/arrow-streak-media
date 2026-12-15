@@ -63,7 +63,7 @@ const Services = () => {
             <span className="font-heading font-bold text-xs uppercase tracking-widest text-secondary-foreground/60">What We Do</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider text-secondary-foreground">Services</h1>
-          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Professional media services designed specifically for the archery community.</p>
+          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Professional archery photography for events, brands and sponsors across Europe.</p>
         </div>
       </section>
 
@@ -121,10 +121,10 @@ const Services = () => {
         <div className="absolute top-0 right-0 w-1/2 h-full bg-accent/5" style={{ clipPath: 'polygon(40% 0, 100% 0, 100% 100%, 0 100%)' }} />
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-3xl md:text-5xl font-heading font-black uppercase tracking-wider text-primary-foreground mb-6">
-            Ready to Elevate Your Event?
+            Planning an Event or Campaign?
           </h2>
           <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto mb-8">
-            Let's discuss how I can provide professional media coverage for your next tournament.
+            Let’s discuss what you need photographed for your event, brand or sponsorship.
           </p>
           <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
             Get Started <ArrowRight className="w-4 h-4" />
