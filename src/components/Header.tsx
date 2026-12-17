@@ -1,11 +1,12 @@
 import { useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import ioaLogo from '@/assets/IOA_media-Logo-Kleur.png';
 import { services } from '@/lib/services';
 
 const navItems = [
   { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services/' },
   { label: 'Albums', path: '/albums' },
   { label: 'Calendar', path: '/calendar' },
   { label: 'About', path: '/about' },
@@ -17,7 +18,7 @@ const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesId = useId();
-  const servicesToggle = useRef<HTMLButtonElement>(null);
+  const servicesLink = useRef<HTMLAnchorElement>(null);
   const inServices = /^\/services(?:\/|$)/.test(location.pathname);
   const closeMenus = () => {
     setMobileOpen(false);
@@ -43,46 +44,45 @@ const Header = () => {
 
         {/* Desktop Nav */}
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
-          <div
-            className="relative flex items-center"
-            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setServicesOpen(true); }}
-            onPointerLeave={(event) => {
-              if (event.pointerType === 'mouse' && !event.currentTarget.contains(document.activeElement)) setServicesOpen(false);
-            }}
-            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape' && servicesOpen) {
-                event.stopPropagation();
-                setServicesOpen(false);
-                servicesToggle.current?.focus();
-              }
-            }}
-          >
-            <Link to="/services/" onClick={closeMenus} className={`py-2 pl-4 font-heading text-sm font-bold uppercase tracking-wider ${inServices ? 'text-accent' : 'text-secondary-foreground/80 hover:text-secondary-foreground'}`}>
-              Services
-            </Link>
-            <button
-              ref={servicesToggle}
-              type="button"
-              aria-label="Service options"
-              aria-expanded={servicesOpen}
-              aria-controls={servicesId}
-              onClick={() => setServicesOpen(!servicesOpen)}
-              className="grid min-h-11 w-9 place-items-center text-secondary-foreground hover:text-accent"
+          {navItems.map((item) => item.path === '/services/' ? (
+            <div
+              key={item.path}
+              className="relative flex items-center"
+              onPointerEnter={(event) => { if (event.pointerType === 'mouse') setServicesOpen(true); }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse' && !event.currentTarget.contains(document.activeElement)) setServicesOpen(false);
+              }}
+              onFocus={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(true); }}
+              onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape' && servicesOpen) {
+                  event.stopPropagation();
+                  setServicesOpen(false);
+                  servicesLink.current?.focus();
+                }
+              }}
             >
-              <ChevronDown className={`h-4 w-4 motion-safe:transition-transform ${servicesOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            <ul id={servicesId} hidden={!servicesOpen} className="absolute left-0 top-full w-64 border-t-2 border-accent bg-secondary py-1 shadow-xl">
-              {services.map(({ label, path }) => (
-                <li key={path}>
-                  <Link to={path} onClick={closeMenus} className="block px-4 py-3 text-sm text-secondary-foreground hover:bg-white/10 hover:text-accent focus-visible:bg-white/10">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {navItems.map((item) => (
+              <Link
+                ref={servicesLink}
+                to={item.path}
+                onClick={closeMenus}
+                aria-expanded={servicesOpen}
+                aria-controls={servicesId}
+                className={`px-4 py-2 font-heading text-sm font-bold uppercase tracking-wider ${inServices ? 'text-accent' : 'text-secondary-foreground/70 hover:text-secondary-foreground'}`}
+              >
+                {item.label}
+              </Link>
+              <ul id={servicesId} hidden={!servicesOpen} className="absolute left-0 top-full w-64 border-t-2 border-accent bg-secondary py-1 shadow-xl">
+                {services.map(({ label, path }) => (
+                  <li key={path}>
+                    <Link to={path} onClick={closeMenus} className="block px-4 py-3 text-sm text-secondary-foreground hover:bg-white/10 hover:text-accent focus-visible:bg-white/10">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
             <Link
               key={item.path}
               to={item.path}
@@ -107,21 +107,13 @@ const Header = () => {
       {/* Mobile Nav */}
       {mobileOpen && (
         <nav aria-label="Mobile navigation" className="lg:hidden bg-secondary border-t border-primary/20 px-4 py-4 flex flex-col gap-1">
-          <Link to="/services/" onClick={closeMenus} className={`px-4 py-3 font-heading font-bold uppercase tracking-wider ${inServices ? 'text-accent' : 'text-secondary-foreground'}`}>Services</Link>
-          <ul className="ml-4 border-l border-secondary-foreground/25">
-            {services.map(({ label, path }) => (
-              <li key={path}>
-                <Link to={path} onClick={closeMenus} className="block px-4 py-3 text-sm text-secondary-foreground/85 hover:text-accent">{label}</Link>
-              </li>
-            ))}
-          </ul>
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
               onClick={closeMenus}
               className={`px-4 py-3 font-heading font-bold text-sm uppercase tracking-wider transition-colors ${
-                location.pathname === item.path
+                (item.path === '/services/' ? inServices : location.pathname === item.path)
                   ? 'text-accent bg-primary/10'
                   : 'text-secondary-foreground/70 hover:text-secondary-foreground'
               }`}
