@@ -1,4 +1,5 @@
 import { ExternalLink, Image, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import DiagonalCard from '@/components/DiagonalCard';
 import ImageWithFallback from '@/components/ImageWithFallback';
 import warMuseumOverloon from '@/assets/albumCoverOorlogsmuzeum.jpg';
@@ -37,7 +38,7 @@ const Albums = () => {
             <span className="font-heading font-bold text-xs uppercase tracking-widest text-secondary-foreground/60">Gallery</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider text-secondary-foreground">Albums</h1>
-          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Browse tournament photo albums. Photos hosted on Pixieset and Flickr for easy viewing and downloading.</p>
+          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Browse tournament photo albums on Pixieset and Flickr.</p>
         </div>
       </section>
 
@@ -92,9 +93,10 @@ const Albums = () => {
               <span className="font-heading font-bold text-xs uppercase tracking-widest text-muted-foreground">Usage Policy</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              All tournament photos are available for <strong className="text-accent font-semibold">free personal use</strong>, perfect for sharing memories with fellow archers or creating personal keepsakes.
-              For commercial applications, promotional use, or any professional projects, we kindly ask you to <a href="/contact" className="text-accent hover:text-accent/80 font-medium underline">reach out to us</a> for licensing options.
-              Let's collaborate to showcase the beauty of field archery together!
+              Tournament photos will be available for purchase through the IOA Media store.
+            </p>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              For commercial or promotional use, news coverage, social media publication, or other professional use, <Link to="/contact" className="text-accent hover:text-accent/80 font-medium underline">contact us about licensing</Link>.
             </p>
           </div>
         </div>
