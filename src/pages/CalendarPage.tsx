@@ -65,9 +65,6 @@ const CalendarPage = () => {
             <span className="font-heading font-bold text-xs uppercase tracking-widest text-secondary-foreground/60">Schedule</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider text-secondary-foreground">Calendar</h1>
-          <p className="text-secondary-foreground/60 mt-3 max-w-xl">
-            2027 European 5 Nations Field Series. Livestream details are to be confirmed.
-          </p>
         </div>
       </section>
 
