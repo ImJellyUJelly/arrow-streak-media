@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
-import { serviceMetadata } from "@/lib/services";
+import { getPageMetadata } from "@/lib/page-metadata";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -24,13 +24,11 @@ function PageMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const route = pathname.replace(/^\/|\/$/g, "");
-    const metadata = serviceMetadata[route as keyof typeof serviceMetadata];
-    document.title = metadata?.title ?? "IOA Media";
-    document.querySelector('meta[name="description"]')?.setAttribute(
-      "content",
-      metadata?.description ?? "Professional archery photography for events, brands and sponsors across Europe.",
-    );
+    const { title, description } = getPageMetadata(pathname);
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
   }, [pathname]);
 
   return null;

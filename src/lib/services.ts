@@ -15,14 +15,3 @@ export const services = [
     description: 'Enquire about using an existing IOA Media photo in a campaign, on a website or in a publication.',
   },
 ] as const;
-
-export const serviceMetadata = {
-  services: {
-    title: 'Archery Photography Services | IOA Media',
-    description: 'Explore tournament photography, brand and sponsor coverage, and commercial photo licensing from IOA Media.',
-  },
-  'services/event-photography': {
-    title: 'Archery Event Photographer in Europe | IOA Media',
-    description: 'Book an archery event photographer in Europe for tournament action, awards, venue and sponsor coverage. See work from the GT Open and JVD Open.',
-  },
-};
