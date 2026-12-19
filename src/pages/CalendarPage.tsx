@@ -1,9 +1,49 @@
-import { Calendar as CalendarIcon, MapPin, Video } from 'lucide-react';
+import { AlertTriangle, Calendar as CalendarIcon, MapPin, Video } from 'lucide-react';
 import DiagonalCard from '@/components/DiagonalCard';
 
+const twitchChannelUrl = 'https://twitch.tv/insideoutarchery';
+
 const events = [
-  { title: 'JVD Open', date: 'November 13-15, 2026', location: 'Eindhoven, Netherlands', type: 'Indoor', livestream: false, tentative: false },
-  { title: 'GT Open', date: 'November 20-22, 2026', location: 'Strassen, Luxembourg', type: 'Indoor', livestream: false, tentative: false },
+  {
+    title: '5 Nations: Herentals',
+    date: 'April 10–11, 2027',
+    location: 'Herentals, Belgium',
+    type: 'Field',
+    livestreamUrl: twitchChannelUrl,
+    tentative: false,
+  },
+  {
+    title: '5 Nations: Vertus',
+    date: 'May 8–9, 2027',
+    location: 'Vertus, France',
+    type: 'Field',
+    livestreamUrl: twitchChannelUrl,
+    tentative: false,
+  },
+  {
+    title: '5 Nations: Trier',
+    date: 'May 29–30, 2027',
+    location: 'Trier, Germany',
+    type: 'Field',
+    livestreamUrl: twitchChannelUrl,
+    tentative: false,
+  },
+  {
+    title: '5 Nations: Sint-Oedenrode',
+    date: 'July 10–11, 2027',
+    location: 'Sint-Oedenrode, Netherlands',
+    type: 'Field',
+    livestreamUrl: twitchChannelUrl,
+    tentative: false,
+  },
+  {
+    title: '5 Nations: Esch-sur-Alzette',
+    date: 'August 28–29, 2027',
+    location: 'Esch-sur-Alzette, Luxembourg',
+    type: 'Field',
+    livestreamUrl: twitchChannelUrl,
+    tentative: false,
+  },
 ];
 
 const typeBadgeColors: Record<string, string> = {
@@ -25,7 +65,9 @@ const CalendarPage = () => {
             <span className="font-heading font-bold text-xs uppercase tracking-widest text-secondary-foreground/60">Schedule</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider text-secondary-foreground">Calendar</h1>
-          <p className="text-secondary-foreground/60 mt-3 max-w-xl">Upcoming events and tournament coverage schedule.</p>
+          <p className="text-secondary-foreground/60 mt-3 max-w-xl">
+            2027 European 5 Nations Field Series. Livestream details are to be confirmed.
+          </p>
         </div>
       </section>
 
@@ -37,17 +79,23 @@ const CalendarPage = () => {
             <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-secondary/20 hidden md:block" />
 
             {events.map((event, i) => (
-              <div key={i} className={`relative flex flex-col md:flex-row items-center gap-6 mb-12 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+              <div key={event.title} className={`relative flex flex-col md:flex-row items-center gap-6 mb-12 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                 {/* Content */}
                 <div className={`w-full md:w-5/12 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <DiagonalCard accentColor={event.livestream ? 'accent' : 'highlight'}>
+                  <DiagonalCard accentColor={event.livestreamUrl ? 'accent' : 'highlight'}>
                     <div className="p-5">
                       <div className="flex items-center gap-2 flex-wrap mb-2" style={{ justifyContent: i % 2 === 0 ? 'flex-end' : 'flex-start' }}>
                         <span className={`badge ${typeBadgeColors[event.type]}`}>{event.type}</span>
-                        {event.livestream && (
-                          <span className="badge bg-accent text-accent-foreground flex items-center gap-1">
-                            <Video className="w-3 h-3" /> Livestream
-                          </span>
+                        {event.livestreamUrl && (
+                          <a
+                            href={event.livestreamUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="badge bg-accent text-accent-foreground flex items-center gap-1 hover:underline"
+                            aria-label={`Livestream on Twitch for ${event.title}`}
+                          >
+                            <Video className="w-3 h-3" aria-hidden="true" /> Livestream on Twitch
+                          </a>
                         )}
                         {event.tentative && (
                           <span className="badge bg-yellow-200 text-yellow-800 flex items-center gap-1">
@@ -89,11 +137,11 @@ const CalendarPage = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-heading font-black uppercase tracking-wider text-secondary-foreground text-center mb-12">Quick View</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {events.slice(0, 3).map((event, i) => (
-              <div key={i} className="bg-secondary border-2 border-primary/20 p-5 hover:border-accent transition-colors">
+            {events.slice(0, 3).map((event) => (
+              <div key={event.title} className="bg-secondary border-2 border-primary/20 p-5 hover:border-accent transition-colors">
                 <div className="flex items-center gap-2 mb-3">
                   <span className={`badge ${typeBadgeColors[event.type]}`}>{event.type}</span>
-                  {event.livestream && <Video className="w-4 h-4 text-accent" />}
+                  {event.livestreamUrl && <Video className="w-4 h-4 text-accent" aria-label="Livestream" role="img" />}
                 </div>
                 <h3 className="font-heading font-bold text-sm uppercase tracking-wide text-secondary-foreground mb-2">{event.title}</h3>
                 <p className="text-secondary-foreground/60 text-xs">{event.date} · {event.location}</p>
