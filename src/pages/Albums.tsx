@@ -2,16 +2,16 @@ import { ExternalLink, Image, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import DiagonalCard from '@/components/DiagonalCard';
 import ImageWithFallback from '@/components/ImageWithFallback';
-import warMuseumOverloon from '@/assets/albumCoverOorlogsmuzeum.jpg';
-import wuustwezel from '@/assets/albumCoverWuustwezel.jpg';
-import vertus from '@/assets/albumCoverVertus.jpg';
-import trier from '@/assets/albumCoverTrier.jpg';
-import albumCoverBergenOpZoom from '@/assets/albumCoverBergenOpZoom.jpg';
-import amersfoort from '@/assets/albumCoverAmersfoort.jpg';
-import sintOedenrode from '@/assets/albumCoverSintOedenrode.jpg';
-import eschSurAlzette from '@/assets/albumCoverEschSurAlzette.jpg';
-import wcFieldYankton from '@/assets/albumCoverWcFieldYankton2026.jpg';
-import gtOpen from '@/assets/albumCoverGtOpen2026.jpg';
+import warMuseumOverloon from '@/assets/albumCoverOorlogsmuzeum.webp';
+import wuustwezel from '@/assets/albumCoverWuustwezel.webp';
+import vertus from '@/assets/albumCoverVertus.webp';
+import trier from '@/assets/albumCoverTrier.webp';
+import albumCoverBergenOpZoom from '@/assets/albumCoverBergenOpZoom.webp';
+import amersfoort from '@/assets/albumCoverAmersfoort.webp';
+import sintOedenrode from '@/assets/albumCoverSintOedenrode.webp';
+import eschSurAlzette from '@/assets/albumCoverEschSurAlzette.webp';
+import wcFieldYankton from '@/assets/albumCoverWcFieldYankton2026.webp';
+import gtOpen from '@/assets/albumCoverGtOpen2026.webp';
 
 const albums = [
   { title: 'GT Open 2026', date: '20-22 November 2026', image: gtOpen, photos: 467, url: 'https://insideoutarcherymedia.pixieset.com/gtopenfriday2026/' },
@@ -96,7 +96,7 @@ const Albums = () => {
               Tournament photos will be available for purchase through the IOA Media store.
             </p>
             <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-              For commercial or promotional use, news coverage, social media publication, or other professional use, <Link to="/contact" className="text-accent hover:text-accent/80 font-medium underline">contact us about licensing</Link>.
+              For commercial or promotional use, news coverage, social media publication, or other professional use, <Link to="/contact/" className="text-accent hover:text-accent/80 font-medium underline">contact us about licensing</Link>.
             </p>
           </div>
         </div>

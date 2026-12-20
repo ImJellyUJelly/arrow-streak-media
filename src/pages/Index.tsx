@@ -2,17 +2,19 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, ExternalLink, Image } from 'lucide-react';
 import DiagonalCard from '@/components/DiagonalCard';
 import ImageWithFallback from '@/components/ImageWithFallback';
-import heroImg from '@/assets/heroImg.jpg';
-import veldOorlogsmuseum from '@/assets/albumCoverOorlogsmuzeum.jpg';
-import veldWuustwezel from '@/assets/albumCoverWuustwezel.jpg';
-import veldVertus from '@/assets/albumCoverVertus.jpg';
-import veldTrier from '@/assets/albumCoverTrier.jpg';
-import veldBergenOpZoom from '@/assets/albumCoverBergenOpZoom.jpg';
-import veldAmersfoort from '@/assets/albumCoverAmersfoort.jpg';
-import veldSintOedenrode from '@/assets/albumCoverSintOedenrode.jpg';
-import veldEschSurAlzette from '@/assets/albumCoverEschSurAlzette.jpg';
-import wcFieldYankton from '@/assets/albumCoverWcFieldYankton2026.jpg';
-import gtOpen from '@/assets/albumCoverGtOpen2026.jpg';
+import hero768 from '@/assets/field-archery-hero-768.webp';
+import hero1280 from '@/assets/field-archery-hero-1280.webp';
+import hero1920 from '@/assets/field-archery-hero-1920.webp';
+import veldOorlogsmuseum from '@/assets/albumCoverOorlogsmuzeum.webp';
+import veldWuustwezel from '@/assets/albumCoverWuustwezel.webp';
+import veldVertus from '@/assets/albumCoverVertus.webp';
+import veldTrier from '@/assets/albumCoverTrier.webp';
+import veldBergenOpZoom from '@/assets/albumCoverBergenOpZoom.webp';
+import veldAmersfoort from '@/assets/albumCoverAmersfoort.webp';
+import veldSintOedenrode from '@/assets/albumCoverSintOedenrode.webp';
+import veldEschSurAlzette from '@/assets/albumCoverEschSurAlzette.webp';
+import wcFieldYankton from '@/assets/albumCoverWcFieldYankton2026.webp';
+import gtOpen from '@/assets/albumCoverGtOpen2026.webp';
 
 const albums = [
   { title: 'GT Open 2026', image: gtOpen, photos: 467, url: 'https://insideoutarcherymedia.pixieset.com/gtopenfriday2026/' },
@@ -33,7 +35,16 @@ const Index = () => {
       {/* Hero */}
       <section className="relative min-h-[90vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="Field archery action" className="w-full h-full object-cover" width={1920} height={1080} />
+          <img
+            src={hero1280}
+            srcSet={`${hero768} 768w, ${hero1280} 1280w, ${hero1920} 1920w`}
+            sizes="100vw"
+            alt="Field archery action"
+            className="w-full h-full object-cover"
+            width={1280}
+            height={853}
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/60 to-secondary/30" />
         </div>
 
@@ -48,10 +59,10 @@ const Index = () => {
               Professional archery photography for events, brands and sponsors across Europe.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/services" className="btn-primary inline-flex items-center gap-2">
+              <Link to="/services/" className="btn-primary inline-flex items-center gap-2">
                 Explore Services <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/contact" className="btn-outline inline-flex items-center gap-2">
+              <Link to="/contact/" className="btn-outline inline-flex items-center gap-2">
                 Contact
               </Link>
             </div>
@@ -105,7 +116,7 @@ const Index = () => {
           <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto mb-8">
             Let’s talk about photography for your next tournament, brand campaign or sponsorship.
           </p>
-          <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+          <Link to="/contact/" className="btn-primary inline-flex items-center gap-2">
             Get in Touch <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

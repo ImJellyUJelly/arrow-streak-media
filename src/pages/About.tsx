@@ -1,8 +1,8 @@
 import { Heart, Users, TrendingUp, Facebook, Instagram } from 'lucide-react';
 import DiagonalCard from '@/components/DiagonalCard';
 import ImageWithFallback from '@/components/ImageWithFallback';
-import aboutImg from '@/assets/about-photographer.jpg';
-import aboutVision from '@/assets/aboutVision.jpg';
+import aboutImg from '@/assets/about-photographer.webp';
+import aboutVision from '@/assets/aboutVision.webp';
 
 const values = [
   { icon: Heart, title: 'Discipline', description: 'Field archery demands focus, patience, and precision. We capture the dedication behind every shot.' },

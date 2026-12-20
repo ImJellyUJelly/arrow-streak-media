@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import jvdGroup from '@/assets/event-preview/jvd-open-9027-2.jpg';
-import amersfoort from '@/assets/event-preview/veld-amersfoort-5463.jpg';
-import walferdange from '@/assets/event-preview/walferdange-4763.jpg';
-import esch from '@/assets/event-preview/esch-8663.jpg';
-import jvdArcher from '@/assets/event-preview/jvd-open-5327.jpg';
-import gtOpen from '@/assets/event-preview/gt-open-3355.jpg';
+import jvdGroup from '@/assets/event-preview/jvd-open-9027-2.webp';
+import amersfoort from '@/assets/event-preview/veld-amersfoort-5463.webp';
+import walferdange from '@/assets/event-preview/walferdange-4763.webp';
+import esch from '@/assets/event-preview/esch-8663.webp';
+import jvdArcher from '@/assets/event-preview/jvd-open-5327.webp';
+import gtOpen from '@/assets/event-preview/gt-open-3355.webp';
 
 const photos = [
   { src: jvdGroup, alt: 'Archers posing with their 900 awards at the JVD Open', position: '50% 49%' },
@@ -55,7 +55,7 @@ export default function EventCarousel() {
           <p className="mt-5 max-w-lg font-body text-base leading-relaxed text-secondary-foreground/90 md:text-xl">
             Tournament photography for clubs, federations and event organizers across Europe.
           </p>
-          <Link to="/contact" className="btn-primary pointer-events-auto mt-5 inline-flex items-center gap-2 !px-5 text-sm sm:!px-8">
+          <Link to="/contact/" className="btn-primary pointer-events-auto mt-5 inline-flex items-center gap-2 !px-5 text-sm sm:!px-8">
             Discuss event coverage <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

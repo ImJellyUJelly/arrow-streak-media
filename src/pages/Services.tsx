@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { services } from '@/lib/services';
-import eventPhoto from '@/assets/event-preview/nimes-archery-tournament.png';
+import eventPhoto from '@/assets/event-preview/nimes-archery-tournament.webp';
 
 export default function Services() {
   const { hash } = useLocation();
@@ -36,14 +36,14 @@ export default function Services() {
           <article id="brands" className="scroll-mt-24 border-t-2 border-primary bg-muted/40 p-6 md:p-8">
             <h2 className="text-2xl">{services[1].label}</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{services[1].description}</p>
-            <Link to="/contact" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+            <Link to="/contact/" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
               Discuss a brand enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </article>
           <article id="licensing" className="scroll-mt-24 border-t-2 border-primary bg-muted/40 p-6 md:p-8">
             <h2 className="text-2xl">{services[2].label}</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{services[2].description} Include the image link and tell me where it would appear.</p>
-            <Link to="/contact" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+            <Link to="/contact/" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
               Request a photo license <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </article>

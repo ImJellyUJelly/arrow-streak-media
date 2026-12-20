@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Target, Instagram, Facebook } from 'lucide-react';
-import ioaLogo from '@/assets/IOA_media-Logo-Kleur.png';
+import ioaLogo from '@/assets/IOA_media-Logo-Kleur.webp';
 
 const Footer = () => {
   return (
@@ -14,7 +14,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="relative">
-                <img src={ioaLogo} alt="IOA Media logo" className="w-8 h-8 object-contain" />
+                <img src={ioaLogo} alt="IOA Media logo" width={128} height={128} className="w-8 h-8 object-contain" />
                 <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-accent rotate-45" />
               </div>
               <div>
@@ -43,8 +43,8 @@ const Footer = () => {
               {[
                 { label: 'Home', path: '/' },
                 { label: 'Services', path: '/services/' },
-                { label: 'Albums', path: '/albums' },
-                { label: 'Contact', path: '/contact' },
+                { label: 'Albums', path: '/albums/' },
+                { label: 'Contact', path: '/contact/' },
               ].map((link) => (
                 <Link key={link.path} to={link.path} className="text-secondary-foreground/60 hover:text-accent text-sm transition-colors">
                   {link.label}

@@ -1,21 +1,21 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import EventCarousel from '@/components/services/EventCarousel';
-import field from '@/assets/event-preview/field-archery.jpg';
-import worldRain from '@/assets/event-preview/yankton-1404.jpg';
-import worldTeam from '@/assets/event-preview/yankton-4400.jpg';
-import worldPodium from '@/assets/event-preview/yankton-5142.jpg';
-import jvdBanner from '@/assets/event-preview/jvd-open-5233.jpg';
-import jvdArrows from '@/assets/event-preview/jvd-open-6110.jpg';
-import jvdGroup from '@/assets/event-preview/jvd-open-9027-2.jpg';
-import jvdTeamSelfie from '@/assets/event-preview/jvd-open-team-selfie.jpg';
-import gtArrowCheck from '@/assets/event-preview/gt-open-4242.jpg';
-import gtIndoorWorldSeries from '@/assets/event-preview/gt-open-4701.jpg';
-import gtScore from '@/assets/event-preview/gt-open-3165.jpg';
-import indoor from '@/assets/event-preview/gt-open.jpg';
-import sintOedenrode from '@/assets/event-preview/5-nations-3161.jpg';
-import wuustwezel from '@/assets/event-preview/5-nations-9240.jpg';
-import vertus from '@/assets/event-preview/5-nations-1794.jpg';
+import field from '@/assets/event-preview/field-archery.webp';
+import worldRain from '@/assets/event-preview/yankton-1404.webp';
+import worldTeam from '@/assets/event-preview/yankton-4400.webp';
+import worldPodium from '@/assets/event-preview/yankton-5142.webp';
+import jvdBanner from '@/assets/event-preview/jvd-open-5233.webp';
+import jvdArrows from '@/assets/event-preview/jvd-open-6110.webp';
+import jvdGroup from '@/assets/event-preview/jvd-open-9027-2.webp';
+import jvdTeamSelfie from '@/assets/event-preview/jvd-open-team-selfie.webp';
+import gtArrowCheck from '@/assets/event-preview/gt-open-4242.webp';
+import gtIndoorWorldSeries from '@/assets/event-preview/gt-open-4701.webp';
+import gtScore from '@/assets/event-preview/gt-open-3165.webp';
+import indoor from '@/assets/event-preview/gt-open.webp';
+import sintOedenrode from '@/assets/event-preview/5-nations-3161.webp';
+import wuustwezel from '@/assets/event-preview/5-nations-9240.webp';
+import vertus from '@/assets/event-preview/5-nations-1794.webp';
 
 type TournamentPhoto = { src: string; alt: string; position?: string; ratio?: number };
 
@@ -136,7 +136,7 @@ export default function EventPhotography() {
             </article>
           ))}
         </div>
-        <Link to="/albums" className="mt-7 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+        <Link to="/albums/" className="mt-7 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
           Browse tournament albums <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </section>
@@ -146,7 +146,7 @@ export default function EventPhotography() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/3 bg-[#161460]/25 [clip-path:polygon(35%_0,100%_0,100%_100%,0_100%)]" />
           <div className="flex flex-wrap items-center justify-between gap-6">
             <h2 id="plan-event" className="text-3xl leading-tight text-[#f2f2f9] md:text-5xl">Let’s work together</h2>
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#e0ff05] px-6 py-4 font-heading font-black uppercase tracking-wide text-[#161460] transition-colors hover:bg-[#94fc00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f2f2f9]">
+            <Link to="/contact/" className="inline-flex items-center gap-2 bg-[#e0ff05] px-6 py-4 font-heading font-black uppercase tracking-wide text-[#161460] transition-colors hover:bg-[#94fc00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f2f2f9]">
               Discuss event coverage <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
